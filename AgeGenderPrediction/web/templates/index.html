@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age &amp; Gender Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Age &amp; Gender Prediction</h1>
+      <p>Deep-learning powered facial analysis &bull; OpenCV DNN &bull; Flask</p>
+    </header>
+
+    <main class="app-main">
+      <section class="panel upload-panel">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="dropzone-content">
+            <p class="dropzone-title">Drag &amp; drop an image</p>
+            <p class="dropzone-sub">or click to browse</p>
+          </div>
+        </div>
+        <button id="analyzeBtn" class="btn btn-accent" disabled>Analyze Image</button>
+        <p id="statusText" class="status-text">Waiting for an image…</p>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="image-frame">
+          <img id="resultImage" alt="Result will appear here" />
+          <div id="placeholder" class="placeholder">Result will appear here</div>
+        </div>
+
+        <div class="results-table-wrap">
+          <table id="resultsTable" class="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Gender</th>
+                <th>Confidence</th>
+                <th>Age Range</th>
+                <th>Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Results are logged to <code>history/detection_history.csv</code></span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
